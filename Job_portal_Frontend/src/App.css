@@ -1,0 +1,222 @@
+.blur-background {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .blur-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: inherit;
+    background-position: inherit;
+    background-repeat: inherit;
+    background-size: inherit;
+    filter: blur(100px); /* Adjust blur amount as needed */
+    z-index: -1;
+  }
+
+  /* Pehle yahan `../public/images/pexels-mart-production-7550298.jpg` tha —
+     na wo file exist karti hai (folder ka naam `Image` hai, `images` nahi),
+     aur na hi /public ko src se relative refer kiya ja sakta hai. */
+  .bgimg {
+    background-image: url("/Image/bbackgrond.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* navbarShow/navbarHide aur footerShow/footerHide classes hata di gayi hain.
+     `display:block` Tailwind ke `md:flex` se ladta tha, aur `footerShow`
+     kabhi define hi nahi hui thi. Navbar/Footer ab seedha null return
+     karte hain jab user logged in nahi hai. */
+
+  .resume-modal {
+    width: 100%;
+    display: flex;
+    background: #00000085;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+  .resume-modal .modal-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .resume-modal .modal-content .close {
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    font-size: 40px;
+    line-height: 1;
+    color: #d9534f;
+  }
+  @media (min-width: 768px) {
+    .resume-modal .modal-content .close {
+      right: 36px;
+      top: 35px;
+      font-size: 50px;
+    }
+  }
+  .resume-modal .modal-content .close:hover {
+    cursor: pointer;
+  }
+  /* Pehle sirf `max-width: 550px` tha — 360px ke phone pe resume screen se
+     bahar nikal jata tha. */
+  .resume-modal .modal-content img {
+    max-width: min(550px, calc(100vw - 32px));
+    max-height: 85vh;
+    height: auto;
+    object-fit: contain;
+  }
+  @media (max-width: 1130px) {
+    .resume-modal {
+      z-index: 11;
+    }
+  }
+  .my_applications {
+    background: #f1f3f6;
+    /* Pehle `padding: 50px 20px` fixed tha aur `min-height: 885px` ne khali
+       page pe bhi bahut lamba blank area chhod diya tha. */
+    padding: 32px 16px;
+    min-height: 60vh;
+  }
+  @media (min-width: 768px) {
+    .my_applications {
+      padding: 50px 20px;
+    }
+  }
+  .my_applications .container {
+    /* `min-width: 1500px` yahan sabse bada mobile bug tha — 1520px se chhoti
+       har screen pe niche wali media query hi ise bachati thi. Sidha
+       max-width use karna zyada surakshit hai. */
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .job_seeker_card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px -6px rgba(15, 31, 75, 0.35);
+    padding: 20px;
+  }
+  /* Lambe cover letters card ko phaila kar horizontal scroll bana dete the. */
+  .job_seeker_card p {
+    overflow-wrap: anywhere;
+  }
+  .job_seeker_card .detail {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .job_seeker_card .detail {
+    flex: 2;
+  }
+  .job_seeker_card .detail span {
+    font-weight: bold;
+  }
+  .job_seeker_card .resume {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .job_seeker_card .resume {
+    position: relative;
+    height: 250px;
+  }
+  .job_seeker_card .resume img {
+    width: auto;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .job_seeker_card .btn_area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .job_seeker_card .btn_area button {
+    background: #d9534f;
+    color: #fff;
+    border: none;
+    padding: 10px 30px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  @media (max-width: 1150px) {
+    .job_seeker_card .detail,
+    .job_seeker_card .resume,
+    .job_seeker_card .btn_area {
+      flex: 1;
+    }
+  }
+  /* Tablet aur mobile: card stack ho jata hai. Pehle `.resume` ko fixed
+     `width: 320px` milti thi jo 360px ke phone pe padding ke saath overflow
+     kar deti thi — ab hamesha 100% (max 320px). */
+  @media (max-width: 850px) {
+    .job_seeker_card {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .job_seeker_card .detail,
+    .job_seeker_card .resume,
+    .job_seeker_card .btn_area {
+      flex: none;
+      width: 100%;
+    }
+    .job_seeker_card .resume {
+      max-width: 320px;
+      margin: 20px auto;
+    }
+    .job_seeker_card .btn_area button {
+      width: 100%;
+    }
+  }
+
+  .tooltip-container {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .tooltip-container:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+  }
+  
+  .tooltip-text {
+    visibility: hidden;
+    width: auto;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px;
+    font-size: 12px;
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    white-space: nowrap; /* Prevent the text from wrapping */
+  }
+  
+  
+
+  
